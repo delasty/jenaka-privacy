@@ -1,0 +1,550 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111d34">
+  <meta name="description" content="Pusat permohonan penghapusan akun dan data pribadi untuk aplikasi dan layanan Delasty®.">
+  <title>Penghapusan Akun — Delasty®</title>
+
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f3f5f9;
+      --surface: #ffffff;
+      --soft: #edf1f7;
+      --text: #202938;
+      --muted: #697589;
+      --border: #e0e6ef;
+      --primary: #315bea;
+      --primary-soft: #eaf0ff;
+      --success: #15834b;
+      --danger: #c43c42;
+      --shadow: 0 14px 40px rgba(25,40,75,.07);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #101722;
+        --surface: #192433;
+        --soft: #222f40;
+        --text: #e8edf5;
+        --muted: #a5b1c2;
+        --border: #2d3b4e;
+        --primary: #91aaff;
+        --primary-soft: #27385e;
+        --success: #65d69a;
+        --danger: #ff8585;
+        --shadow: 0 14px 40px rgba(0,0,0,.2);
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    button, input, select, textarea { font: inherit; }
+
+    .hero {
+      background: #111d34;
+      color: white;
+      padding: 48px 20px 58px;
+      text-align: center;
+    }
+
+    .hero-inner, .container {
+      width: min(720px, calc(100% - 28px));
+      margin: auto;
+    }
+
+    .brand {
+      color: #a9bdff;
+      text-transform: uppercase;
+      font-weight: 800;
+      letter-spacing: 2px;
+      font-size: 13px;
+    }
+
+    .hero h1 {
+      font-size: clamp(29px, 6vw, 42px);
+      line-height: 1.2;
+      margin: 15px 0 12px;
+      letter-spacing: -1px;
+    }
+
+    .hero p {
+      color: #cbd5e8;
+      max-width: 570px;
+      margin: auto;
+    }
+
+    .container { padding: 28px 0 55px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 25px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      font-size: 19px;
+      line-height: 1.35;
+      margin: 0 0 10px;
+    }
+
+    .muted { color: var(--muted); }
+
+    .notice {
+      background: var(--primary-soft);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 17px 0;
+      font-size: 13px;
+    }
+
+    .notice strong { color: var(--primary); }
+
+    .field { margin-top: 17px; }
+
+    label {
+      display: block;
+      font-weight: 650;
+      font-size: 13px;
+      margin-bottom: 7px;
+    }
+
+    .required { color: var(--danger); }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 13px;
+      background: var(--bg);
+      color: var(--text);
+      outline: none;
+      transition: border-color .15s, box-shadow .15s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 21px;
+      font-size: 13px;
+      font-weight: 400;
+    }
+
+    .check input {
+      width: 18px;
+      height: 18px;
+      margin: 3px 0 0;
+      flex: 0 0 auto;
+      accent-color: var(--primary);
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+      margin-top: 22px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 11px;
+      padding: 13px 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity .15s, transform .15s;
+    }
+
+    button:hover { opacity: .9; }
+    button:active { transform: scale(.98); }
+    button:disabled { opacity: .55; cursor: wait; }
+
+    .primary {
+      background: #315bea;
+      color: white;
+    }
+
+    .whatsapp {
+      background: #16834a;
+      color: white;
+    }
+
+    .status {
+      display: none;
+      padding: 13px 15px;
+      border-radius: 10px;
+      margin-top: 17px;
+      font-size: 13px;
+    }
+
+    .status.show { display: block; }
+    .status.success { background: #e2f5e9; color: #146b3d; }
+    .status.error { background: #fce8e8; color: #9c2929; }
+    .status.info { background: var(--primary-soft); color: var(--text); }
+
+    @media (prefers-color-scheme: dark) {
+      .status.success { background: #183b2b; color: #a2ebbd; }
+      .status.error { background: #48252a; color: #ffb5b5; }
+    }
+
+    .contact {
+      font-size: 13px;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .contact a { color: var(--primary); text-decoration: none; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 12px 30px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .honeypot {
+      position: absolute;
+      left: -10000px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    @media (max-width: 520px) {
+      .card { padding: 19px; }
+      .actions { grid-template-columns: 1fr; }
+      .hero { padding-top: 40px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="brand">Delasty®</div>
+      <h1>Account &amp; Data<br>Deletion Center</h1>
+      <p>
+        Pusat permohonan penghapusan akun dan data pribadi
+        untuk seluruh aplikasi dan layanan Delasty®.
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="card">
+      <h2>Pengajuan Penghapusan Akun</h2>
+      <p class="muted">
+        Gunakan halaman ini untuk mengajukan penghapusan akun dan data
+        pribadi dari aplikasi atau layanan Delasty®.
+      </p>
+
+      <div class="notice">
+        <strong>Perlu diketahui:</strong>
+        Pengajuan melalui formulir ini belum langsung menghapus akun.
+        Pengelola akan memverifikasi kepemilikan akun sebelum memproses
+        permintaan.
+      </div>
+
+      <form id="deletionForm" method="POST" target="submissionFrame">
+        <div class="field">
+          <label for="fullName">Nama lengkap <span class="required">*</span></label>
+          <input id="fullName" name="fullName" type="text"
+                 maxlength="120" autocomplete="name" required
+                 placeholder="Nama pemilik akun">
+        </div>
+
+        <div class="field">
+          <label for="appName">Aplikasi / layanan <span class="required">*</span></label>
+          <select id="appName" name="appName" required>
+            <option value="">Pilih aplikasi atau layanan</option>
+            <option value="Mulmed App">Mulmed App</option>
+            <option value="Jenaka">Jenaka</option>
+            <option value="Layanan Delasty lainnya">Layanan Delasty lainnya</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="email">Email akun <span class="required">*</span></label>
+          <input id="email" name="email" type="email"
+                 maxlength="180" autocomplete="email" required
+                 placeholder="Email yang terdaftar pada aplikasi">
+          <div class="hint">Gunakan email yang terhubung dengan akun yang ingin dihapus.</div>
+        </div>
+
+        <div class="field">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text"
+                 maxlength="100" placeholder="Username akun (jika ada)">
+        </div>
+
+        <div class="field">
+          <label for="userId">User ID / UID</label>
+          <input id="userId" name="userId" type="text"
+                 maxlength="180" placeholder="Opsional, jika diketahui">
+          <div class="hint">Jangan mengirimkan kata sandi, OTP, atau token autentikasi.</div>
+        </div>
+
+        <div class="field">
+          <label for="requestType">Jenis permohonan <span class="required">*</span></label>
+          <select id="requestType" name="requestType" required>
+            <option value="">Pilih jenis permohonan</option>
+            <option value="Penghapusan akun dan data terkait">
+              Penghapusan akun dan data terkait
+            </option>
+            <option value="Penghapusan data tertentu">
+              Penghapusan data tertentu
+            </option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="reason">Keterangan tambahan</label>
+          <textarea id="reason" name="reason" maxlength="1000"
+                    placeholder="Tuliskan keterangan tambahan jika diperlukan..."></textarea>
+        </div>
+
+        <div class="honeypot" aria-hidden="true">
+          <label for="website">Jangan isi kolom ini</label>
+          <input id="website" name="website" type="text" tabindex="-1"
+                 autocomplete="off">
+        </div>
+
+        <input type="hidden" name="requestId" id="requestId">
+
+        <label class="check">
+          <input type="checkbox" name="confirmation" value="yes" required>
+          <span>
+            Saya menyatakan bahwa saya adalah pemilik akun tersebut
+            atau memiliki kewenangan untuk mengajukan permohonan ini.
+            Saya memahami bahwa pengelola akan melakukan verifikasi
+            sebelum memproses penghapusan.
+            <span class="required">*</span>
+          </span>
+        </label>
+
+        <div class="actions">
+          <button type="submit" id="emailButton" class="primary">
+            Kirim Permohonan via Email
+          </button>
+
+          <button type="button" id="whatsappButton" class="whatsapp">
+            Lanjutkan via WhatsApp
+          </button>
+        </div>
+
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+      </form>
+
+      <iframe name="submissionFrame" id="submissionFrame"
+              title="Pengiriman formulir" style="display:none"></iframe>
+    </section>
+
+    <section class="card">
+      <h2>Bagaimana prosesnya?</h2>
+      <ol class="muted" style="padding-left:20px">
+        <li>Isi formulir dengan informasi akun yang benar.</li>
+        <li>Kirim permohonan melalui email atau WhatsApp.</li>
+        <li>Pengelola memeriksa dan memverifikasi kepemilikan akun.</li>
+        <li>Permohonan yang valid diproses sesuai kebijakan dan ketentuan hukum.</li>
+        <li>Pengguna menerima informasi mengenai hasil permohonan.</li>
+      </ol>
+      <p class="hint">
+        Data tertentu dapat dipertahankan apabila diwajibkan oleh hukum
+        atau diperlukan untuk penyelesaian kewajiban yang sah.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Kontak Pengelola</h2>
+      <div class="contact">
+        <p>
+          <strong>Email utama:</strong><br>
+          <a href="mailto:gifanda.delasty@gmail.com">gifanda.delasty@gmail.com</a>
+        </p>
+        <p>
+          <strong>Email alternatif:</strong><br>
+          <a href="mailto:delasty.dev@gmail.com">delasty.dev@gmail.com</a>
+        </p>
+        <p>
+          <strong>WhatsApp:</strong><br>
+          <a href="https://wa.me/6285330484868" target="_blank" rel="noopener">
+            +62 853-3048-4868
+          </a>
+        </p>
+        <p>
+          <strong>Pengembang teknologi:</strong><br>
+          Delasty® Technology
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <strong>Delasty® Account &amp; Data Deletion Center</strong><br>
+    A centralized account and data deletion request service.<br>
+    © 2026 Delasty®. All rights reserved.
+  </footer>
+
+  <script>
+    // -- Konfigurasi layanan --
+    const SCRIPT_URL = "PASTE_APPS_SCRIPT_WEB_APP_URL_HERE";
+    const WHATSAPP_NUMBER = "6285330484868";
+
+    const form = document.getElementById("deletionForm");
+    const emailButton = document.getElementById("emailButton");
+    const whatsappButton = document.getElementById("whatsappButton");
+    const statusBox = document.getElementById("status");
+
+    let pendingRequestId = null;
+    let requestTimeout = null;
+
+    function showStatus(message, type) {
+      statusBox.textContent = message;
+      statusBox.className = "status show " + type;
+    }
+
+    function createRequestId() {
+      if (window.crypto && typeof window.crypto.randomUUID === "function") {
+        return window.crypto.randomUUID().replace(/-/g, "");
+      }
+      return Date.now().toString(36) + Math.random().toString(36).slice(2);
+    }
+
+    function getFormData() {
+      return {
+        fullName: document.getElementById("fullName").value.trim(),
+        appName: document.getElementById("appName").value,
+        email: document.getElementById("email").value.trim(),
+        username: document.getElementById("username").value.trim(),
+        userId: document.getElementById("userId").value.trim(),
+        requestType: document.getElementById("requestType").value,
+        reason: document.getElementById("reason").value.trim()
+      };
+    }
+
+    // -- Pengiriman email melalui Google Apps Script --
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      if (!form.reportValidity()) return;
+
+      if (!SCRIPT_URL.startsWith("https://script.google.com/macros/s/")) {
+        showStatus("Konfigurasi layanan email belum selesai. Silakan hubungi pengelola melalui WhatsApp.", "error");
+        return;
+      }
+
+      if (pendingRequestId) return;
+
+      const requestId = createRequestId();
+      pendingRequestId = requestId;
+
+      document.getElementById("requestId").value = requestId;
+      form.action = SCRIPT_URL;
+
+      emailButton.disabled = true;
+      emailButton.textContent = "Mengirim permohonan...";
+      showStatus("Permohonan sedang dikirim. Mohon tunggu sebentar.", "info");
+
+      form.submit();
+
+      requestTimeout = setTimeout(function() {
+        if (pendingRequestId === requestId) {
+          pendingRequestId = null;
+          emailButton.disabled = false;
+          emailButton.textContent = "Kirim Permohonan via Email";
+          showStatus(
+            "Belum ada konfirmasi dari server. Silakan periksa koneksi atau gunakan WhatsApp untuk menghubungi pengelola.",
+            "error"
+          );
+        }
+      }, 30000);
+    });
+
+    // -- Menerima hasil dari Apps Script --
+    window.addEventListener("message", function(event) {
+      const data = event.data;
+
+      if (!data || data.type !== "DELASTY_DELETE_RESULT") return;
+      if (!pendingRequestId || data.requestId !== pendingRequestId) return;
+
+      clearTimeout(requestTimeout);
+      pendingRequestId = null;
+
+      emailButton.disabled = false;
+      emailButton.textContent = "Kirim Permohonan via Email";
+
+      if (data.success) {
+        showStatus(data.message, "success");
+        form.reset();
+      } else {
+        showStatus(data.message, "error");
+      }
+    });
+
+    // -- WhatsApp: pengguna tetap menekan tombol kirim di aplikasi WA --
+    whatsappButton.addEventListener("click", function() {
+      if (!form.reportValidity()) return;
+
+      const data = getFormData();
+
+      const message = [
+        "PERMOHONAN PENGHAPUSAN AKUN DAN DATA",
+        "",
+        "Nama: " + data.fullName,
+        "Aplikasi: " + data.appName,
+        "Email akun: " + data.email,
+        "Username: " + (data.username || "-"),
+        "User ID / UID: " + (data.userId || "-"),
+        "Jenis permohonan: " + data.requestType,
+        "Keterangan: " + (data.reason || "-"),
+        "",
+        "Saya menyatakan memiliki akun tersebut atau berwenang mengajukan permohonan ini.",
+        "",
+        "Mohon informasi mengenai proses verifikasi dan penghapusan akun."
+      ].join("\n");
+
+      const url = "https://wa.me/" + WHATSAPP_NUMBER +
+                  "?text=" + encodeURIComponent(message);
+
+      window.open(url, "_blank", "noopener");
+    });
+  </script>
+
+</body>
+</html>
